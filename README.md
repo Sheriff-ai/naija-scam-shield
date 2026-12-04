@@ -58,9 +58,52 @@ Many Nigerians lose money to fake bank alerts, phishing SMS, fake BVN/NIN update
 
 ## Dataset format (researchers)
 
-Shared Google Sheet columns: `message` · `label (scam/legit)` · `scam type` · `source (SMS/WhatsApp/call)` · `scammer's phone/link/account (if any)` · `country` · `date`
+Shared Google Sheet columns: `message` · `label (scam/legit)` · `scam type` · `source (SMS/WhatsApp/call)` · `scammer's phone/link/account (if any)` · `country` · `date` (YYYY-MM-DD) · `bank` (for account numbers)
 
 Remove names and victims' personal details before saving.
+
+## Setup
+
+Needs Git, Python 3.10+ and the Claude desktop app.
+
+**Windows (PowerShell)**
+
+```powershell
+git clone https://github.com/Sheriff-ai/naija-scam-shield
+cd naija-scam-shield
+python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+```
+
+**Linux**
+
+```bash
+git clone https://github.com/Sheriff-ai/naija-scam-shield
+cd naija-scam-shield
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+```
+
+**Connect to Claude:** open Settings → Developer → Edit Config and add the block below with your own full paths (on Linux use `/.../.venv/bin/python`). Then quit Claude fully and reopen it.
+
+```json
+{
+  "mcpServers": {
+    "naija-scam-shield": {
+      "command": "C:\\path\\to\\naija-scam-shield\\.venv\\Scripts\\python.exe",
+      "args": ["C:\\path\\to\\naija-scam-shield\\server.py"]
+    }
+  }
+}
+```
+
+**Data tools** (on Windows use `.venv\Scripts\python`):
+
+```bash
+.venv/bin/python import_data.py data.csv --dry-run
+.venv/bin/python manage.py list
+.venv/bin/python manage.py delete 3
+```
 
 ## Tech stack
 

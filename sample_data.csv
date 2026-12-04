@@ -1,10 +1,10 @@
-message,label (scam/legit),scam type,source (SMS/WhatsApp/call),scammer phone/link/account,country,collected by,date
-"SAMPLE: Your BVN is blocked, call now",scam,BVN update,SMS,08000000001,Nigeria,sample,2026-12-03
-"SAMPLE: You won a prize, click here",scam,fake prize,WhatsApp,https://prize.example.com/claim,Nigeria,sample,2026-12-03
-SAMPLE: Pay the form fee to this account,scam,fake job,WhatsApp,0000000002,NG,sample,2026-12-03
-SAMPLE: Call or visit to reverse the debit,Scam,fake alert,SMS,+234 800 000 0003; reverse.example.net,,sample,2026-12-03
-SAMPLE: Same BVN message again,scam,BVN update,SMS,+2348000000001,Nigeria,sample,2026-12-03
-SAMPLE: Your parcel is waiting,scam,phishing,SMS,,Nigeria,sample,2026-12-03
-SAMPLE: Lunch at 2pm?,legit,,WhatsApp,,Nigeria,sample,2026-12-03
-SAMPLE: Number typed without its zero,scam,POS reversal,call,8000000004,Nigeria,sample,2026-12-03
-SAMPLE: Badly typed value,scam,fake job,SMS,12345,Nigeria,sample,2026-12-03
+message,label (scam/legit),scam type,source (SMS/WhatsApp/call),scammer phone/link/account,country,collected by,date,bank
+"SAMPLE: Your BVN is blocked, call now",scam,BVN update,SMS,08000000001,Nigeria,sample,2026-12-03,
+"SAMPLE: You won a prize, click here",scam,fake prize,WhatsApp,https://prize.example.com/claim,Nigeria,sample,2026-12-03,
+SAMPLE: Pay the form fee to this account,scam,fake job,WhatsApp,0000000002,NG,sample,2026-12-03,GTBank
+SAMPLE: Call or visit to reverse the debit,Scam,fake alert,SMS,+234 800 000 0003; reverse.example.net,,sample,2026-12-03,
+SAMPLE: Same BVN message again,scam,BVN update,SMS,+2348000000001,Nigeria,sample,2026-12-03,
+SAMPLE: Your parcel is waiting,scam,phishing,SMS,,Nigeria,sample,2026-12-03,
+SAMPLE: Lunch at 2pm?,legit,,WhatsApp,,Nigeria,sample,2026-12-03,
+SAMPLE: Number typed without its zero,scam,POS reversal,call,8000000004,Nigeria,sample,2026-12-03,
+SAMPLE: Badly typed value,scam,fake job,SMS,12345,Nigeria,sample,2026-12-03,
