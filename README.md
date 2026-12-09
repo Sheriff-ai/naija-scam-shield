@@ -105,6 +105,22 @@ python3 -m venv .venv
 .venv/bin/python manage.py delete 3
 ```
 
+To load known scam numbers and links (columns: kind, value, scam type, bank, country, description, date, evidence_url):
+
+```bash
+.venv/bin/python import_links.py data/public_scam_numbers_links.csv --dry-run
+```
+
+## Hosting a public, check-only version
+
+The public version has no `report_scam` tool and is filled from `data/` each time it starts, so it works on hosts that erase files on restart.
+
+```bash
+python import_links.py data/public_scam_numbers_links.csv && python serve_public.py
+```
+
+It listens on `$PORT` (default 8000) at `/mcp`. Add the public `https://.../mcp` URL in Claude under Customize > Connectors > Add custom connector, with no sign-in.
+
 ## Tech stack
 
 Python · MCP Python SDK · SQLite · Claude desktop app (demo)
