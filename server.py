@@ -1,5 +1,6 @@
 """Naija Scam Shield: MCP connector."""
 import hashlib
+import os
 import re
 import sqlite3
 from contextlib import closing
@@ -14,7 +15,9 @@ DB = Path(__file__).with_name("scams.db")
 SHARED_HOSTS = {"bit.ly", "tinyurl.com", "t.co", "wa.me", "t.me", "forms.gle",
                 "docs.google.com", "sites.google.com", "drive.google.com", "facebook.com",
                 "m.facebook.com", "web.facebook.com", "instagram.com", "whatsapp.com",
-                "chat.whatsapp.com", "api.whatsapp.com", "linktr.ee", "tiktok.com"}
+                "chat.whatsapp.com", "api.whatsapp.com", "linktr.ee", "tiktok.com",
+                "tiny.one", "cutt.ly", "rb.gy", "is.gd", "shorturl.at", "ow.ly",
+                "tiny.cc", "buff.ly", "bitly.ws", "s.id", "goo.gl", "youtu.be"}
 BANK_ALIASES = {"gtb": "gtbank", "gtco": "gtbank", "guarantytrust": "gtbank",
                 "first": "firstbank", "fbn": "firstbank", "unitedforafrica": "uba",
                 "paycom": "opay",
@@ -152,7 +155,6 @@ def check_account(account_number: str, bank_name: str = "") -> dict:
     return lookup("account", account_number, bank=bank_name)
 
 
-@mcp.tool()
 def report_scam(kind: str, value: str, scam_type: str,
                 description: str = "", country: str = "NG",
                 bank_name: str = "") -> dict:
@@ -171,6 +173,11 @@ def report_scam(kind: str, value: str, scam_type: str,
                         fingerprint(description or scam_type))
     return {"saved": saved, "kind": kind, "value": key,
             **({} if saved else {"reason": "This exact report already exists"})}
+
+
+# The public (hosted) version only checks; reports are added by the team.
+if not os.environ.get("NSS_PUBLIC"):
+    mcp.tool()(report_scam)
 
 
 if __name__ == "__main__":
